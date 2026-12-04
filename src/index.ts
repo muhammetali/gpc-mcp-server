@@ -25,6 +25,9 @@ import {
 } from './tools/tracks.js';
 import { listReviews, replyReview } from './tools/reviews.js';
 import { getAcquisitionReport, getCrashReport, checkCrashAnomaly } from './tools/reports.js';
+import {
+  getErrorIssues, getErrorReports, formatIssuesMarkdown, formatReportsMarkdown, ISSUE_TYPES,
+} from './tools/vitals.js';
 import { listImages, uploadImage, uploadImagesBatch, deleteImage, deleteAllImages } from './tools/images.js';
 import { uploadBundle, listBundles, uploadAab, uploadMapping } from './tools/bundles.js';
 import { listProducts, getProduct, createProduct, updateProduct, deleteProduct } from './tools/products.js';
@@ -351,6 +354,43 @@ server.tool(
     try {
       const result = await getCrashReport(startDate, endDate);
       return { content: [{ type: 'text', text: result }] };
+    } catch (e) {
+      return { content: [{ type: 'text', text: handleError(e) }], isError: true };
+    }
+  }
+);
+
+server.tool(
+  'gpc_vitals_error_issues',
+  'List Android vitals error issues (grouped crashes / ANRs) from the Play Developer Reporting API, ordered by affected users. Gives error message (cause), location, users, report count, first/last app versionCode and last seen. Use gpc_vitals_error_reports with an issue id for a sample stack trace.',
+  {
+    type: z.enum(ISSUE_TYPES).optional().describe('Only this error type (CRASH, ANR, NON_FATAL)'),
+    versionCode: z.string().regex(/^\d{1,10}$/).optional().describe('Only occurrences in this app versionCode'),
+    days: z.number().int().min(1).max(365).optional().describe('Window in days ending yesterday (UTC). Default 28'),
+    limit: z.number().int().min(1).max(1000).optional().describe('Max issues. Default 50'),
+  },
+  async ({ type, versionCode, days, limit }) => {
+    try {
+      const result = await getErrorIssues({ type, versionCode, days, limit });
+      return { content: [{ type: 'text', text: formatIssuesMarkdown(result) }] };
+    } catch (e) {
+      return { content: [{ type: 'text', text: handleError(e) }], isError: true };
+    }
+  }
+);
+
+server.tool(
+  'gpc_vitals_error_reports',
+  'Get sample error reports (full stack trace text, device model, Android API level, app versionCode) for one Android vitals error issue id returned by gpc_vitals_error_issues.',
+  {
+    issueId: z.string().describe('Error issue id (hex string from gpc_vitals_error_issues)'),
+    days: z.number().int().min(1).max(365).optional().describe('Window in days ending yesterday (UTC). Default 28'),
+    limit: z.number().int().min(1).max(100).optional().describe('Max reports. Default 1'),
+  },
+  async ({ issueId, days, limit }) => {
+    try {
+      const result = await getErrorReports({ issueId, days, limit });
+      return { content: [{ type: 'text', text: formatReportsMarkdown(result) }] };
     } catch (e) {
       return { content: [{ type: 'text', text: handleError(e) }], isError: true };
     }

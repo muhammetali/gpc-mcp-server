@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-MCP (Model Context Protocol) server for Google Play Console. Exposes 63 tools that let Claude fully manage Android apps via Google Play Developer API — listings, releases, reviews, reports, screenshots, bundles, in-app products, subscriptions, purchases, orders, recovery, testers, and more.
+MCP (Model Context Protocol) server for Google Play Console. Exposes 65 tools (plus the `gpc-vitals` CLI) that let Claude fully manage Android apps via Google Play Developer API — listings, releases, reviews, reports, screenshots, bundles, in-app products, subscriptions, purchases, orders, recovery, testers, and more.
 
 ## Commands
 
@@ -32,6 +32,7 @@ src/
     ├── images.ts     # Screenshots: list, upload, delete, deleteAll
     ├── bundles.ts    # Bundle upload, combined AAB upload+release, mapping files
     ├── reports.ts    # Acquisition and crash reports
+    ├── vitals.ts     # Android vitals error issues + sample stack traces (Reporting API); shared by the MCP tools and src/cli.ts (`gpc-vitals`)
     ├── products.ts   # One-time products CRUD (monetization.onetimeproducts — see §Known migrations)
     ├── subscriptions.ts # Subscription CRUD
     ├── offers.ts     # Base plan management, subscription offers

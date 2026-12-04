@@ -35,6 +35,7 @@ export const MAX_PAGES = 20;
 
 // API Base URLs
 export const API_BASE_URL = 'https://androidpublisher.googleapis.com/androidpublisher/v3';
+export const REPORTING_API_BASE_URL = 'https://playdeveloperreporting.googleapis.com/v1beta1';
 export const UPLOAD_BASE_URL = 'https://androidpublisher.googleapis.com/upload/androidpublisher/v3';
 
 // File size limits
