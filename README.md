@@ -45,6 +45,20 @@ This MCP server exposes 65 tools to your AI agent. Highlights:
 *   `gpc_acquisition_report` - Fetch install/acquisition statistics
 *   `gpc_crash_report` - Get Crash and ANR rates from Android Vitals
 *   `gpc_crash_anomaly_detector` - Compares the last 2 days' crash rate against the prior 12-day baseline and flags a spike (🚨) worth halting a rollout for
+*   `gpc_vitals_error_issues` - Grouped crash / ANR issues from the Play Developer Reporting API (error message, location, affected users, report count, first/last versionCode, last seen); filter by `type`, `versionCode`, `days`
+*   `gpc_vitals_error_reports` - Sample error reports of one issue: full stack trace text, device model, Android API level, app versionCode
+
+#### `gpc-vitals` CLI (scripts and CI)
+
+The same two calls without MCP; read-only, credentials from the same environment variables:
+
+```bash
+export GOOGLE_PLAY_SERVICE_ACCOUNT_JSON=/path/to/service-account.json GOOGLE_PLAY_PACKAGE_NAME=com.example.app
+npx -p gpc-mcp-server gpc-vitals issues --type CRASH --days 28 --json
+npx -p gpc-mcp-server gpc-vitals reports <issue-id> --json
+```
+
+Exit codes: `0` ok, `1` API error (with `--json`: stdout empty, one `{"error":{"status":403,"message":"..."}}` line on stderr), `2` usage error. The service account needs the Play Console permission to view app quality data and the Google Play Developer Reporting API enabled in its Cloud project.
 
 ### 📸 Screenshots & Images
 *   `gpc_list_images` - List uploaded images for a specific locale

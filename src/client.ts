@@ -131,8 +131,12 @@ export function getPackageName(): string {
   return pkg;
 }
 
-export async function gpcGet<T = any>(path: string, params?: Record<string, string>): Promise<T> {
-  const url = new URL(`${API_BASE_URL}${path}`);
+export async function gpcGet<T = any>(
+  path: string,
+  params?: Record<string, string>,
+  baseUrl: string = API_BASE_URL,
+): Promise<T> {
+  const url = new URL(`${baseUrl}${path}`);
   if (params) {
     for (const [k, v] of Object.entries(params)) {
       url.searchParams.set(k, v);
