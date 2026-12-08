@@ -12,7 +12,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 config({ path: resolve(__dirname, '..', '.env') });
 
 // Zod schemas for validation (reused across tools)
-const localeSchema = z.enum(PROJECT_LOCALES).describe('Locale code (en-US, tr-TR, de-DE, es-419, fr-FR, ru-RU, ar)');
+const localeSchema = z.enum(PROJECT_LOCALES).describe(`Locale code (${PROJECT_LOCALES.join(', ')})`);
 const trackSchema = z.enum(TRACK_TYPES).describe('Release track (internal, alpha, beta, production)');
 const imageTypeSchema = z.enum(IMAGE_TYPES).describe('Image type (phoneScreenshots, sevenInchScreenshots, tenInchScreenshots, tvScreenshots, wearScreenshots, icon, featureGraphic, tvBanner)');
 
