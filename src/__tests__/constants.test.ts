@@ -14,7 +14,8 @@ describe('constants', () => {
     expect(PROJECT_LOCALES).toContain('fr-FR');
     expect(PROJECT_LOCALES).toContain('ru-RU');
     expect(PROJECT_LOCALES).toContain('ar');
-    expect(PROJECT_LOCALES).toHaveLength(7);
+    expect(PROJECT_LOCALES).toContain('fa');
+    expect(PROJECT_LOCALES).toHaveLength(8);
   });
 
   it('should have all track types', () => {
